@@ -9,9 +9,9 @@
   "scripts": {
     "start": "electron .",
     "check": "node --check main.js && node --check preload.js && node --check src/animations/animation-engine.js && node --check src/themes/wave-theme.js && node scripts/check-project.js",
-    "dist:deb": "electron-builder --linux deb",
-    "dist:dir": "electron-builder --linux dir",
-    "dist:win": "electron-builder --win nsis portable --x64"
+    "dist:deb": "electron-builder --linux deb --publish never",
+    "dist:dir": "electron-builder --linux dir --publish never",
+    "dist:win": "electron-builder --win nsis portable --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.4.1",

@@ -7,8 +7,10 @@ const vm = require('vm');
 const os = require('os');
 
 const root = path.resolve(__dirname, '..');
-const preload = fs.readFileSync(path.join(root, 'preload.js'), 'utf8');
-const main = fs.readFileSync(path.join(root, 'main.js'), 'utf8');
+// Git on Windows may check files out with CRLF line endings; the checks below expect LF.
+const readSource = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
+const preload = readSource('preload.js');
+const main = readSource('main.js');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const { WaveTheme } = require(path.join(root, 'src/themes/wave-theme.js'));
 
