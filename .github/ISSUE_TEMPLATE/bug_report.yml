@@ -1,0 +1,27 @@
+name: Ошибка
+description: Что-то работает не так
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия YM Skin
+      placeholder: "4.9.2"
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes:
+      label: Система
+      options: [Windows 11, Windows 10, "Linux (Mint, Ubuntu)", Другая Linux]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что вы делали, что ожидали, что получилось. Если ошибка в отображении, укажите страницу Яндекса.
+    validations: { required: true }
+  - type: textarea
+    id: shots
+    attributes:
+      label: Скриншоты или видео
+      description: Перетащите файлы сюда.
