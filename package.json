@@ -1,0 +1,74 @@
+{
+  "name": "ym-skin",
+  "version": "4.9.2",
+  "private": true,
+  "description": "Неофициальный клиент Яндекс Музыки со стеклянным оформлением, обоями и редактором интерфейса",
+  "author": "YM Skin Community",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check src/animations/animation-engine.js && node --check src/themes/wave-theme.js && node scripts/check-project.js",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:dir": "electron-builder --linux dir",
+    "dist:win": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ymskin.desktop",
+    "productName": "YM Skin",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json",
+      "assets/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "synopsis": "Кастомизация Яндекс Музыки с редактором интерфейса",
+      "description": "Неофициальный клиент Яндекс Музыки: стекло, обои, визуализатор и редактор интерфейса.",
+      "icon": "assets/icons",
+      "maintainer": "YM Skin Community"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libasound2",
+        "libgbm1",
+        "libxss1"
+      ]
+    },
+    "artifactName": "ym-skin-${version}-${arch}.${ext}",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icons/512x512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "ym-skin-${version}-portable.${ext}"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
