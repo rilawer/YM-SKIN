@@ -1,10 +1,39 @@
+<div align="center">
+
+<img src="docs/banner.svg" alt="YM Skin — кастомайзер Яндекс Музыки: стеклянные темы, анимированные обои, визуализатор" width="100%">
+
 # YM Skin
 
-*Неофициальный* Кастомайзер Яндекс Музыки с огромными возможностями кастома: можно двигать, прятать и красить любые блоки страницы.
+**Неофициальный клиент и кастомайзер Яндекс Музыки для Windows и Linux**<br>
+Стеклянные темы · анимированные обои · визуализатор в плеере · редактор любого блока интерфейса
+
+[![Скачать](https://img.shields.io/github/v/release/rilawer/YM-SKIN?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C&style=for-the-badge&color=ff5f9e)](../../releases/latest)
+[![Загрузки](https://img.shields.io/github/downloads/rilawer/YM-SKIN/total?style=for-the-badge&color=8f7bff)](../../releases)
+[![Звёзды](https://img.shields.io/github/stars/rilawer/YM-SKIN?style=for-the-badge&color=ffd166)](../../stargazers)
+[![Лицензия MIT](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-7bdff2?style=for-the-badge)](LICENSE)
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-Debian%20%7C%20Ubuntu%20%7C%20Mint-FCC624?logo=linux&logoColor=black)
+![Electron](https://img.shields.io/badge/Electron-app-47848F?logo=electron&logoColor=white)
+
+[Скачать](#скачать) · [Возможности](#возможности) · [Вопросы](#частые-вопросы) · [Сборка](#сборка-из-исходников) · [English](#english)
+
+</div>
+
+---
+
+**YM Skin** (скин для Яндекс Музыки, тема Яндекс Музыки) превращает веб-версию Яндекс Музыки в настольное приложение, которое можно оформить под себя: поставить свои обои (картинки, GIF, видео), включить стеклянное размытие, добавить визуализатор в плеер, сменить шрифты, двигать, красить и прятать любые блоки страницы. Работает на **Windows 10/11** и **Linux** (Debian, Ubuntu, Linux Mint). Бесплатно и с открытым исходным кодом.
 
 > Проект не связан с компанией «Яндекс» и не одобрен ею. «Яндекс Музыка» — товарный знак ООО «Яндекс». YM Skin открывает официальный сайт `music.yandex.ru` в своём окне и меняет только его внешний вид. Он **не** обходит подписку, **не** блокирует рекламу и **не** скачивает треки.
 
+<!--
+Скриншоты: положите картинки в docs/screenshots/ и раскомментируйте блок ниже.
 
+<p align="center">
+  <img src="docs/screenshots/glass.png" width="48%" alt="Стеклянная тема Яндекс Музыки">
+  <img src="docs/screenshots/visualizer.png" width="48%" alt="Визуализатор в плеере Яндекс Музыки">
+</p>
+-->
 
 ## Скачать
 
@@ -80,6 +109,12 @@ YM Skin бесплатный и с открытым кодом. Если он в
 > Отправляйте только **USDT по сети TRON (TRC-20)**. Если выбрать другую сеть (ERC-20, BEP-20 и т. д.), деньги будут потеряны. Перед отправкой сверьте адрес с этим файлом на странице репозитория `github.com/rilawer/YM-SKIN`: автор никогда не просит отправить деньги в личных сообщениях.
 
 Спасибо всем, кто пользуется проектом и помогает его улучшать, в том числе просто хорошим словом или звёздочкой ⭐ на GitHub.
+
+## English
+
+**YM Skin** is a free, open-source, unofficial desktop customizer for **Yandex Music** (Windows and Linux). It adds glass/blur themes, custom animated wallpapers (images, GIFs, video), an audio visualizer in the player, custom fonts, a tray icon, an automatic power-saving mode, and a visual editor that lets you move, recolor, resize or hide any element of the page. It is not affiliated with Yandex, does not bypass subscriptions, does not block ads and does not download tracks. Download the installer from [Releases](../../releases/latest).
+
+**Keywords:** Yandex Music skin, Yandex Music theme, Yandex Music client, Yandex Music customization, Yandex Music wallpaper, Yandex Music visualizer, Electron.
 
 ## Участие в проекте
 
