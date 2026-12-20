@@ -16,6 +16,7 @@
     cfg: null, ctx: null, analyser: null, freq: null, wave: null,
     routed: new WeakSet(), tried: new WeakSet(), current: null,
     canvas: null, host: null, raf: 0, lastDraw: 0, mode: 'idle',
+    hostLookupAt: 0, hostObserver: null, hostWidth: 0, hostHeight: 0,
     smooth: [], peak: [], vel: [], hold: [], silent: 0, accent: [179, 140, 255], accentAt: 0, fakeLevel: 0, sizeKey: '',
     agc: 0.5, level: 0, bass: 0, bassAvg: 0, beat: 0, lastBeat: 0, waveTop: 0.3, hue: '#fff'
   };
@@ -106,16 +107,33 @@
   }
 
   // ---- canvas ----------------------------------------------------------------------------
+  // The player DOM is stable between page transitions. Re-scan periodically rather than
+  // querying every matching node and forcing layout measurements on every animation frame.
+  const HOST_RESCAN_INTERVAL = 1500;
   function findHost() {
+    const now = performance.now();
+    const cached = state.host;
+    if (state.hostLookupAt > 0 &&
+        now - state.hostLookupAt < HOST_RESCAN_INTERVAL &&
+        (!cached || cached.isConnected)) {
+      return cached;
+    }
+    state.hostLookupAt = now;
+
     let best = null;
+    let bestWidth = 0;
     for (const node of document.querySelectorAll('[data-ymskin-surface="player"]')) {
       const rect = node.getBoundingClientRect();
-      if (rect.width > 300 && rect.height > 30 && (!best || rect.width > best.getBoundingClientRect().width)) best = node;
+      if (rect.width > 300 && rect.height > 30 && rect.width > bestWidth) {
+        best = node;
+        bestWidth = rect.width;
+      }
     }
     if (best) return best;
+
     // Fallback: the player bar is not always a fixed element, so find it by what lies under the bottom centre.
     const sized = (r) => r.width > 420 && r.width < innerWidth * 0.97 && r.height >= 50 && r.height <= 200;
-    if (state.host && state.host.isConnected && sized(state.host.getBoundingClientRect())) return state.host;
+    if (cached && cached.isConnected && sized(cached.getBoundingClientRect())) return cached;
     let node = document.elementFromPoint(innerWidth / 2, innerHeight - 60);
     if (node && node.matches && node.matches('canvas[data-ymskin-visualizer]')) node = node.parentElement;
     let found = null;
@@ -144,12 +162,28 @@
       host.append(canvas);
       state.canvas = canvas;
       state.host = host;
+      state.hostWidth = host.clientWidth;
+      state.hostHeight = host.clientHeight;
       state.sizeKey = '';
+
+      // Resize work happens only when the player changes size, not on every painted frame.
+      if (typeof ResizeObserver === 'function') {
+        const observedHost = host;
+        state.hostObserver = new ResizeObserver(() => {
+          if (state.host !== observedHost || !observedHost.isConnected) return;
+          state.hostWidth = observedHost.clientWidth;
+          state.hostHeight = observedHost.clientHeight;
+          state.sizeKey = '';
+        });
+        state.hostObserver.observe(observedHost);
+      }
     }
     const { cfg } = state;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.max(1, Math.round(host.clientWidth * dpr));
-    const height = Math.max(1, Math.round(host.clientHeight * cfg.height * dpr));
+    const hostWidth = state.hostWidth || host.clientWidth;
+    const hostHeight = state.hostHeight || host.clientHeight;
+    const width = Math.max(1, Math.round(hostWidth * dpr));
+    const height = Math.max(1, Math.round(hostHeight * cfg.height * dpr));
     const key = `${width}x${height}|${cfg.height}|${cfg.opacity}`;
     if (key !== state.sizeKey) {
       state.sizeKey = key;
@@ -161,10 +195,26 @@
   }
 
   function removeCanvas() {
+    if (state.hostObserver) {
+      state.hostObserver.disconnect();
+      state.hostObserver = null;
+    }
     if (state.canvas) state.canvas.remove();
     state.canvas = null;
     state.host = null;
+    state.hostWidth = 0;
+    state.hostHeight = 0;
   }
+
+  // Refresh dimensions after window/display changes without measuring on every animation frame.
+  window.addEventListener('resize', () => {
+    state.hostLookupAt = 0;
+    if (state.host && state.host.isConnected) {
+      state.hostWidth = state.host.clientWidth;
+      state.hostHeight = state.host.clientHeight;
+      state.sizeKey = '';
+    }
+  }, { passive: true });
 
   // ---- data ------------------------------------------------------------------------------
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
